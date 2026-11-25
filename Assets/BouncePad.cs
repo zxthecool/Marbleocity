@@ -33,7 +33,10 @@ public class BouncePad : MonoBehaviour
             playerScript = player.GetComponent <player> ();
             playerRB = player.GetComponent<Rigidbody>();
 
-            playerRB.AddForce(new Vector3(0,bounceForce,0));
+            float velocX = playerRB.velocity.x;
+            float velocZ = playerRB.velocity.z;
+            playerRB.velocity = (new Vector3(velocX, bounceForce, velocZ));
+            //playerRB.AddForce(new Vector3(0,bounceForce,0));
             //rotator.speed = 200;
             objectMesh.material.SetColor("_Color", new Color(0f, 1f, 0.3193738f, 1.0f));
             objectMesh.material.SetColor("_SpecColor", new Color(1f, 0f, 0.9233589f, 1.0f));

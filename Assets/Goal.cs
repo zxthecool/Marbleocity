@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Goal : MonoBehaviour
 {
@@ -8,6 +9,10 @@ public class Goal : MonoBehaviour
     public player playerScript;
     //public Rotator rotator;
     private Renderer objectMesh;
+
+    [SerializeField] private List<Scene> _sceneList;
+
+    [SerializeField] private Scene nextScene;
 
     // Start is called before the first frame update
     void Start()
@@ -35,6 +40,11 @@ public class Goal : MonoBehaviour
             objectMesh.material.SetColor("_Emission", new Color(0.4180788f, 0f, 1f, 1.0f));
             //GetComponent<AudioSource>().Play();
             playerScript.playerScore += 100;
+
+            int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+            if (currentScene < _sceneList.Count)
+                SceneManager.LoadScene(_sceneList[currentScene + 1].buildIndex);
 
         }
     }

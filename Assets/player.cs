@@ -73,12 +73,14 @@ public class player : MonoBehaviour
                 conn.AddForce(new Vector3(0,jumpSpeed,0));
             }
         }
+        //adds extra gravity when going up or down in the air
         else if(conn.velocity.y > 1 && !colliding || conn.velocity.y < -1 && !colliding)
         {
             isGrounded = false;
             conn.AddForce(new Vector3(0,-extraGravity,0));
         }
-        else if(conn.velocity.y < -1 && colliding)
+        //adds force to ramp descent to gain extra velocity
+        else if (conn.velocity.y < -1 && colliding)
         {
             //isGrounded = false;
             conn.AddForce(new Vector3(0,-1,0));
