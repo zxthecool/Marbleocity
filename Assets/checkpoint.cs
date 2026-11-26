@@ -17,14 +17,9 @@ public class checkpoint : MonoBehaviour
     void Start()
     {
         objectMesh = gameObject.GetComponent<Renderer>();
-        playerScript = player.GetComponent <player> ();
+        //playerScript = player.GetComponent <player> ();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     private void OnTriggerEnter(Collider other)
     {

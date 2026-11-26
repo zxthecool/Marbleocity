@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static GameState;
 
 public class Goal : MonoBehaviour
 {
@@ -9,29 +10,55 @@ public class Goal : MonoBehaviour
     public player playerScript;
     //public Rotator rotator;
     private Renderer objectMesh;
-
-    [SerializeField] private List<Scene> _sceneList;
-
-    [SerializeField] private Scene nextScene;
+    public int levelNum;
+    private Vector3 cylinderSize;
+    private Vector3 cylinderSmall;
+    public bool goalReached = false;
+    private bool animHalf = false;
+    public GameObject cylinder;
+    private float interpolationTime;
 
     // Start is called before the first frame update
     void Start()
     {
         objectMesh = gameObject.GetComponent<Renderer>();
         playerScript = player.GetComponent <player> ();
+        cylinderSize = new Vector3(1.028741f, 38.17842f, 1.028741f);
+        cylinderSmall = new Vector3(0.002017994f, 0.07489137f, 0.002017994f);
+        interpolationTime = 1.0f * Time.deltaTime;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (goalReached)
+        {
+            //cylinder.transform.Rotate(0.0f, 0.0f, 0.0f, Space.World);
+            if (!animHalf)
+            {
+                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSize, interpolationTime);
+                if (cylinder.transform.localScale.x >= 1.02f)
+                {
+                    player.GetComponent<MeshRenderer>().enabled = false;
+                    animHalf = true;
+                }
+            }
+            else if (animHalf)
+            {
+                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSmall, interpolationTime);
+            }
+        }
+
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Player"){
+        if (other.tag == "Player") {
             player = other.gameObject;
-            playerScript = player.GetComponent <player> ();
+            playerScript = player.GetComponent<player>();
+
+            cylinder = player.transform.GetChild(0).gameObject;
+
+            goalReached = true;
 
             playerScript.startPos = transform.position;
             //rotator.speed = 200;
@@ -41,12 +68,30 @@ public class Goal : MonoBehaviour
             //GetComponent<AudioSource>().Play();
             playerScript.playerScore += 100;
 
-            int currentScene = SceneManager.GetActiveScene().buildIndex;
-
-            if (currentScene < _sceneList.Count)
-                SceneManager.LoadScene(_sceneList[currentScene + 1].buildIndex);
-
+            Invoke("endLevel", 2);
         }
     }
+
+        private void endLevel()
+        {
+            int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+            GameState GS = new GameState();
+            int currentLevel = GameState.getLevel();
+
+            if (currentLevel == levelNum)
+            {
+                GS.SaveGame(levelNum);
+            }
+
+            if (levelNum < 15)
+            {
+                SceneManager.LoadScene("Level" + (levelNum + 1).ToString());
+            }
+            else
+            {
+                SceneManager.LoadScene("MainMenu");
+            }
+        }
 
 }
