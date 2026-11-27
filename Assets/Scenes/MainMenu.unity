@@ -9319,6 +9319,11 @@ MonoBehaviour:
           m_StringArgument: Start
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!1 &721760222 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1029000190555469415, guid: 2d5124f54d2c05242af82341ea66b720, type: 3}
+  m_PrefabInstance: {fileID: 4056002923456145338}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &732951998
 GameObject:
   m_ObjectHideFlags: 0
@@ -11305,6 +11310,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1539391036}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
+        m_MethodName: Select
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -17836,6 +17853,7 @@ GameObject:
   - component: {fileID: 1539391036}
   - component: {fileID: 1539391035}
   - component: {fileID: 1539391034}
+  - component: {fileID: 1539391037}
   m_Layer: 0
   m_Name: Start
   m_TagString: Untagged
@@ -17915,8 +17933,8 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: -1
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 1539391036}
+    m_SelectOnDown: {fileID: 993782018}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -18052,6 +18070,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4056002923456145339}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
+        m_MethodName: Select
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1539391037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539391029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 708c399292245ad4aa87f503675a7ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1568003985
 GameObject:
   m_ObjectHideFlags: 0
@@ -25838,11 +25880,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6588030155520612993, guid: 2d5124f54d2c05242af82341ea66b720, type: 3}
+      propertyPath: m_Navigation.m_Mode
+      value: -1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1029000190555469415, guid: 2d5124f54d2c05242af82341ea66b720, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4056002923456145343}
   m_SourcePrefab: {fileID: 100100000, guid: 2d5124f54d2c05242af82341ea66b720, type: 3}
+--- !u!114 &4056002923456145339 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6588030155520612993, guid: 2d5124f54d2c05242af82341ea66b720, type: 3}
+  m_PrefabInstance: {fileID: 4056002923456145338}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721760222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4056002923456145343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721760222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 708c399292245ad4aa87f503675a7ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

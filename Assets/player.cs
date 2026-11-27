@@ -19,16 +19,15 @@ public class player : MonoBehaviour
     public int playerScore = 0;
     public Vector3 startPos;
 
-
     public Camera cameraMain;
-    public Collider plane;
-    public GameObject obstacle;
-    private GameObject newObstacle;
 
-    [SerializeField] private Transform myTransform;
-    [SerializeField] private Transform targetTransform;
-
-    public GameObject mouseObject;
+    private Vector3 cylinderSize;
+    private Vector3 cylinderSmall;
+    public bool goalReached = false;
+    public bool spawnAnimHalf = false;
+    public GameObject cylinder;
+    private float interpolationTime;
+    public bool justSpawned = true;
 
 
     // Start is called before the first frame update
@@ -37,6 +36,12 @@ public class player : MonoBehaviour
         conn = GetComponent<Rigidbody>();
         startPos = transform.position;
         cameraMain = Camera.main;
+
+        cylinder = transform.GetChild(0).gameObject;
+        cylinderSize = new Vector3(1.028741f, 38.17842f, 1.028741f);
+        cylinderSmall = new Vector3(0.002017994f, 38.17842f, 0.002017994f);
+        interpolationTime = .00001f;
+        GetComponent<MeshRenderer>().enabled = false;
     }
 
     // Update is called once per frame
@@ -85,52 +90,42 @@ public class player : MonoBehaviour
             //isGrounded = false;
             conn.AddForce(new Vector3(0,-1,0));
         }
+
+        spawnAnim(justSpawned);
+        spawnAnim(goalReached);
     }
 
-
-    void screenClick()
+    private void spawnAnim(bool spawnOrGoal)
     {
-        Vector3 mousePos = Input.mousePosition;
-        Ray ray = cameraMain.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
-
-        //detect if ray has hit the plane
-        if (plane.Raycast(ray, out hit, 100.0f)){
-            //move target to clicked point on plane
-            mouseObject.transform.position = new Vector3(hit.point.x, hit.point.y + .5f, hit.point.z);
-        }   
-
-        /*
-        if(Input.GetMouseButtonDown(0)){
-            //get mouse position and create a ray from it
-            Vector3 mousePos = Input.mousePosition;
-            Ray ray = cameraMain.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-
-            //detect if ray has hit the plane
-            if (plane.Raycast(ray, out hit, 100.0f)){
-                //move target to clicked point on plane
-                targetTransform.position = new Vector3(hit.point.x, hit.point.y + .5f, hit.point.z);
-            }   
+        if (spawnOrGoal)
+        {
+            interpolationTime = Mathf.Clamp01(interpolationTime + Time.deltaTime *.01f);
+            //cylinder.transform.Rotate(0.0f, 0.0f, 0.0f, Space.World);
+            if (!spawnAnimHalf)
+            {
+                cylinder.SetActive(true);
+                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSize, interpolationTime);
+                if (cylinder.transform.localScale.x >= 1.02f)
+                {
+                    GetComponent<MeshRenderer>().enabled = !GetComponent<MeshRenderer>().enabled;
+                    spawnAnimHalf = true;
+                }  
+            }
+            else if (spawnAnimHalf)
+            {
+                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSmall, interpolationTime);
+                if (cylinder.transform.localScale.x <= .004f)
+                {
+                    cylinder.SetActive(false);
+                    cylinder.transform.localScale.Set(cylinder.transform.localScale.x, 0.07489137f, cylinder.transform.localScale.z);
+                    spawnAnimHalf = false;
+                    justSpawned = false;
+                    goalReached = false;
+                }
+            }
         }
-
-        if(Input.GetMouseButtonDown(1)){
-            //get mouse position and create a ray from it
-            Vector3 mousePos = Input.mousePosition;
-            Ray ray = cameraMain.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-
-            //detect if ray has hit the plane
-            if (plane.Raycast(ray, out hit, 100.0f)){
-                //spawn object
-                newObstacle = Instantiate(obstacle);
-                
-                //move target to clicked point on plane
-                newObstacle.transform.position = new Vector3(hit.point.x, hit.point.y + .5f, hit.point.z);
-            }   
-        }
-        */
     }
+
 
     void FixedUpdate()
     {
@@ -169,6 +164,7 @@ public class player : MonoBehaviour
                 death();
             }
         }
+
     void death()
     {
         playerScore -= 100;
@@ -182,10 +178,13 @@ public class player : MonoBehaviour
     void death2()
     {
         conn.velocity = Vector3.zero;
-        GetComponent<MeshRenderer>().enabled = true;
+        //GetComponent<MeshRenderer>().enabled = false;
         transform.position = startPos;
         //playerHealth = 6;
         GetComponent<player>().enabled = true;
+
+        justSpawned = true;
+        spawnAnimHalf = false;
     }
 
     void OnCollisionStay()

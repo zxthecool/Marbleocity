@@ -11,43 +11,12 @@ public class Goal : MonoBehaviour
     //public Rotator rotator;
     private Renderer objectMesh;
     public int levelNum;
-    private Vector3 cylinderSize;
-    private Vector3 cylinderSmall;
-    public bool goalReached = false;
-    private bool animHalf = false;
-    public GameObject cylinder;
-    private float interpolationTime;
 
     // Start is called before the first frame update
     void Start()
     {
         objectMesh = gameObject.GetComponent<Renderer>();
         playerScript = player.GetComponent <player> ();
-        cylinderSize = new Vector3(1.028741f, 38.17842f, 1.028741f);
-        cylinderSmall = new Vector3(0.002017994f, 0.07489137f, 0.002017994f);
-        interpolationTime = 1.0f * Time.deltaTime;
-    }
-
-    private void Update()
-    {
-        if (goalReached)
-        {
-            //cylinder.transform.Rotate(0.0f, 0.0f, 0.0f, Space.World);
-            if (!animHalf)
-            {
-                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSize, interpolationTime);
-                if (cylinder.transform.localScale.x >= 1.02f)
-                {
-                    player.GetComponent<MeshRenderer>().enabled = false;
-                    animHalf = true;
-                }
-            }
-            else if (animHalf)
-            {
-                cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSmall, interpolationTime);
-            }
-        }
-
     }
 
     private void OnTriggerEnter(Collider other)
@@ -56,9 +25,11 @@ public class Goal : MonoBehaviour
             player = other.gameObject;
             playerScript = player.GetComponent<player>();
 
-            cylinder = player.transform.GetChild(0).gameObject;
+            //cylinder = player.transform.GetChild(0).gameObject;
 
-            goalReached = true;
+            playerScript.goalReached = true;
+            playerScript.spawnAnimHalf = false;
+            playerScript.justSpawned = false;
 
             playerScript.startPos = transform.position;
             //rotator.speed = 200;
