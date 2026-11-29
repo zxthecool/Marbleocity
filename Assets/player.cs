@@ -222,6 +222,7 @@ public class player : MonoBehaviour
 
         powerUp = 0;
         transform.GetChild(1).gameObject.SetActive(false);
+        GetComponent<SphereCollider>().enabled = false;
         skinsAnimator.SetBool("noMesh", true);
         Particles.SetActive(true);
         GetComponent<player>().enabled = false;
@@ -238,6 +239,7 @@ public class player : MonoBehaviour
         GetComponent<player>().enabled = true;
 
         soundPlayed1 = false;
+        GetComponent<SphereCollider>().enabled = true;
         Particles.SetActive(false);
         justSpawned = true;
         spawnAnimHalf = false;

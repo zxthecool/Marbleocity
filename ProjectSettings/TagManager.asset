@@ -6,6 +6,7 @@ TagManager:
   tags:
   - deathPlane
   - Interactable
+  - Enemy
   layers:
   - Default
   - TransparentFX

@@ -17,7 +17,8 @@ public class checkpoint : MonoBehaviour
     void Start()
     {
         objectMesh = gameObject.GetComponent<Renderer>();
-        //playerScript = player.GetComponent <player> ();
+            //playerScript = player.GetComponent <player> ();
+            GetComponent<AudioSource>().volume = .7f;
     }
 
 

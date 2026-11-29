@@ -80,18 +80,40 @@ public class soundButton : MonoBehaviour
             soundList[0].enabled = true;
             soundList[1].enabled = false;
             soundList[2].enabled = false;
+            soundList[3].enabled = false;
+            soundList[4].enabled = false;
         }
         else if (currentLevel <= 8)
         {
             soundList[0].enabled = false;
             soundList[1].enabled = true;
             soundList[2].enabled = false;
+            soundList[3].enabled = false;
+            soundList[4].enabled = false;
         }
         else if (currentLevel <= 11)
         {
             soundList[0].enabled = false;
             soundList[1].enabled = false;
             soundList[2].enabled = true;
+            soundList[3].enabled = false;
+            soundList[4].enabled = false;
+        }
+        else if (currentLevel <= 14)
+        {
+            soundList[0].enabled = false;
+            soundList[1].enabled = false;
+            soundList[2].enabled = false;
+            soundList[3].enabled = true;
+            soundList[4].enabled = false;
+        }
+        else if (currentLevel <= 15)
+        {
+            soundList[0].enabled = false;
+            soundList[1].enabled = false;
+            soundList[2].enabled = false;
+            soundList[3].enabled = false;
+            soundList[4].enabled = true;
         }
 
         levelTextUpdate();

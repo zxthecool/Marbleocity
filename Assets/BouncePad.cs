@@ -25,7 +25,7 @@ public class BouncePad : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Player" && !cooldown){
+        if(other.tag == "Player" && !cooldown || other.tag == "Enemy" && !cooldown){
             player = other.gameObject;
             playerScript = player.GetComponent <player> ();
             playerRB = player.GetComponent<Rigidbody>();

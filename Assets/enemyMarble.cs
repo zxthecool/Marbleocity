@@ -11,11 +11,14 @@ public class enemyMarble : MonoBehaviour
     private Vector3 enemyVeloc;
     private Vector3 startPos;
 
+    private List<AudioSource> soundList = new List<AudioSource>();
+
     // Start is called before the first frame update
     void Start()
     {
         conn = GetComponent<Rigidbody>();
         startPos = transform.position;
+        GetComponents<AudioSource>(soundList);
     }
 
     // Update is called once per frame
@@ -59,10 +62,22 @@ public class enemyMarble : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+            soundList[1].Play();
+        }
+    }
+
     void death()
     {
+        soundList[0].Play();
+        GetComponent<SphereCollider>().enabled = false;
         GetComponent<enemyMarble>().enabled = false;
         GetComponent<MeshRenderer>().enabled = false;
+        transform.GetChild(0).gameObject.SetActive(false);
+        transform.GetChild(1).gameObject.SetActive(true);
         Invoke("death2", 7);
     }
 
@@ -70,8 +85,11 @@ public class enemyMarble : MonoBehaviour
     {
         conn.velocity = Vector3.zero;
         GetComponent<MeshRenderer>().enabled = true;
+        transform.GetChild(0).gameObject.SetActive(true);
         transform.position = startPos;
         //playerHealth = 6;
+        transform.GetChild(1).gameObject.SetActive(false);
+        GetComponent<SphereCollider>().enabled = true;
         GetComponent<enemyMarble>().enabled = true;
         conn.velocity = Vector3.zero;
     }
