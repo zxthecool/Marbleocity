@@ -31,7 +31,7 @@ public class enemyMarble : MonoBehaviour
         Vector3 towardsTarget = playerTF.position - transform.position;
 
         // Check to see if the character is close enough to the target
-        if (towardsTarget.magnitude <= satRadius)
+        if (towardsTarget.magnitude >= satRadius)
         {
             // Close enough to stop
             return;
@@ -63,7 +63,7 @@ public class enemyMarble : MonoBehaviour
     {
         GetComponent<enemyMarble>().enabled = false;
         GetComponent<MeshRenderer>().enabled = false;
-        Invoke("death2", 10);
+        Invoke("death2", 7);
     }
 
     void death2()

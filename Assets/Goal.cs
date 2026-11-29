@@ -52,7 +52,7 @@ public class Goal : MonoBehaviour
 
             if (currentLevel == levelNum)
             {
-                GS.SaveGame(levelNum);
+                GS.SaveLevel(levelNum);
             }
 
             if (levelNum < 15)

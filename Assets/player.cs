@@ -12,6 +12,7 @@ public class player : MonoBehaviour
     private Rigidbody conn;
     public bool isGrounded;
     public bool doubleJump;
+    public bool moonJump;
     private Vector3 moveDirection;
     private Vector3 moveInput;
     private bool colliding;
@@ -28,6 +29,17 @@ public class player : MonoBehaviour
     public GameObject cylinder;
     private float interpolationTime;
     public bool justSpawned = true;
+    public int powerUp;
+
+    public GameObject Sounds;
+    private List<AudioSource> soundList = new List<AudioSource>();
+    private bool soundPlayed = false;
+    private bool soundPlayed1 = false;
+
+    private Animator skinsAnimator;
+    public int activeSkin;
+
+    private GameObject Particles;
 
 
     // Start is called before the first frame update
@@ -42,6 +54,11 @@ public class player : MonoBehaviour
         cylinderSmall = new Vector3(0.002017994f, 38.17842f, 0.002017994f);
         interpolationTime = .00001f;
         GetComponent<MeshRenderer>().enabled = false;
+        Sounds = transform.GetChild(3).gameObject;
+        Sounds.GetComponents<AudioSource>(soundList);
+        skinsAnimator = GetComponent<Animator>();
+        skinsAnimator.SetBool("noMesh", true);
+        Particles = transform.GetChild(4).gameObject;
     }
 
     // Update is called once per frame
@@ -66,17 +83,25 @@ public class player : MonoBehaviour
         //var rot = Quaternion.LookRotation(relative.Vector3.up);
         //transform.rotation = rot;
 
-        if (conn.velocity.y == 0)
+
+
+        if (powerUp == 1 && Input.GetButtonDown("Jump") && isGrounded || Input.GetButtonDown("Jump") && moonJump)
+        {
+            //yspeed = jumpSpeed;
+            //moveInput.y = yspeed;
+            isGrounded = false;
+
+            float velocX = conn.velocity.x;
+            float velocZ = conn.velocity.z;
+            conn.velocity = (new Vector3(velocX, jumpSpeed, velocZ));
+            soundList[3].Play();
+            //conn.AddForce(new Vector3(0,jumpSpeed,0));
+        }
+
+        if (Mathf.Abs(conn.velocity.y) <= 0.001)
         {
             //yspeed = -0.5f;
             isGrounded = true;
-            if (Input.GetButtonDown("Jump"))
-            {
-                //yspeed = jumpSpeed;
-                //moveInput.y = yspeed;
-                isGrounded = false;
-                conn.AddForce(new Vector3(0,jumpSpeed,0));
-            }
         }
         //adds extra gravity when going up or down in the air
         else if(conn.velocity.y > 1 && !colliding || conn.velocity.y < -1 && !colliding)
@@ -91,6 +116,19 @@ public class player : MonoBehaviour
             conn.AddForce(new Vector3(0,-1,0));
         }
 
+        if (!GetComponent<MeshRenderer>().enabled) {
+            skinsAnimator.SetBool("noMesh", true);
+            transform.GetChild(1).gameObject.SetActive(false);
+        }
+        else
+        {
+            skinsAnimator.SetBool("noMesh", false);
+            if (powerUp != 0)
+            {
+                transform.GetChild(1).gameObject.SetActive(true);
+            }
+        }
+
         spawnAnim(justSpawned);
         spawnAnim(goalReached);
     }
@@ -99,11 +137,22 @@ public class player : MonoBehaviour
     {
         if (spawnOrGoal)
         {
+            if (justSpawned && !soundPlayed) {
+                soundList[5].Play();
+                soundPlayed = true;
+            }
+            else if(goalReached && !soundPlayed)
+            {
+                soundList[2].Play();
+                soundPlayed = true;
+            }
+
             interpolationTime = Mathf.Clamp01(interpolationTime + Time.deltaTime *.01f);
             //cylinder.transform.Rotate(0.0f, 0.0f, 0.0f, Space.World);
             if (!spawnAnimHalf)
             {
-                cylinder.SetActive(true);
+                //cylinder.SetActive(true);
+                cylinder.GetComponent<MeshRenderer>().enabled = true;
                 cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSize, interpolationTime);
                 if (cylinder.transform.localScale.x >= 1.02f)
                 {
@@ -116,11 +165,13 @@ public class player : MonoBehaviour
                 cylinder.transform.localScale = Vector3.Lerp(cylinder.transform.localScale, cylinderSmall, interpolationTime);
                 if (cylinder.transform.localScale.x <= .004f)
                 {
-                    cylinder.SetActive(false);
+                    //cylinder.SetActive(false);
+                    cylinder.GetComponent<MeshRenderer>().enabled = false;
                     cylinder.transform.localScale.Set(cylinder.transform.localScale.x, 0.07489137f, cylinder.transform.localScale.z);
                     spawnAnimHalf = false;
                     justSpawned = false;
                     goalReached = false;
+                    soundPlayed = false;
                 }
             }
         }
@@ -139,22 +190,17 @@ public class player : MonoBehaviour
         Vector3 vel = moveDirection;// * magnitude;
         vel.y = yspeed;
 
-        //transform.Translate(vel * Time.deltaTime);
-
-
-        //conn.AddForce(vel * Time.deltaTime, ForceMode.Force);
-
-        
-        /*
-        if(moveDirection != Vector3.zero)
-        {
-            Quaternion toRotate = Quaternion.LookRotation(moveDirection, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotate, rotationSpeed * Time.deltaTime);
-        }*/
-
         moveInput.y=0;
-        //important
-        conn.AddForce(moveInput * speed);
+
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            conn.AddForce(moveInput * (speed / 3));
+        }
+        else
+        {
+            //important
+            conn.AddForce(moveInput * speed);// * (Time.deltaTime *60));
+        }
     }
 
     void OnTriggerEnter(Collider other)
@@ -169,7 +215,15 @@ public class player : MonoBehaviour
     {
         playerScore -= 100;
         //playerHealth = 0;
-        //GetComponents<AudioSource>()[6].Play();
+        if (!soundPlayed1)
+        {
+            soundList[0].Play(); soundPlayed1 = true;
+        }
+
+        powerUp = 0;
+        transform.GetChild(1).gameObject.SetActive(false);
+        skinsAnimator.SetBool("noMesh", true);
+        Particles.SetActive(true);
         GetComponent<player>().enabled = false;
         GetComponent<MeshRenderer>().enabled = false;
         Invoke("death2",1);
@@ -183,6 +237,8 @@ public class player : MonoBehaviour
         //playerHealth = 6;
         GetComponent<player>().enabled = true;
 
+        soundPlayed1 = false;
+        Particles.SetActive(false);
         justSpawned = true;
         spawnAnimHalf = false;
     }

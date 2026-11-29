@@ -8,6 +8,8 @@ public class BouncePad : MonoBehaviour
     public player playerScript;
     public Rigidbody playerRB;
     public float bounceForce;
+    public bool cooldown;
+    private AudioSource sound;
 
     //public Rotator rotator;
     private Renderer objectMesh;
@@ -16,22 +18,18 @@ public class BouncePad : MonoBehaviour
     void Start()
     {
         objectMesh = gameObject.GetComponent<Renderer>();
-        playerScript = player.GetComponent <player> ();
-        playerRB = gameObject.GetComponent<Rigidbody>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        //playerScript = player.GetComponent <player> ();
+        //playerRB = gameObject.GetComponent<Rigidbody>();
+        sound = GetComponent<AudioSource>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Player"){
+        if(other.tag == "Player" && !cooldown){
             player = other.gameObject;
             playerScript = player.GetComponent <player> ();
             playerRB = player.GetComponent<Rigidbody>();
+            sound.Play();
 
             float velocX = playerRB.velocity.x;
             float velocZ = playerRB.velocity.z;
@@ -42,12 +40,14 @@ public class BouncePad : MonoBehaviour
             //objectMesh.material.SetColor("_SpecColor", new Color(1f, 0f, 0.9233589f, 1.0f));
             objectMesh.material.SetColor("_EmissionColor", new Color(0f, 1f, 0.3193738f, 1.0f));
             //GetComponent<AudioSource>().Play();
-            Invoke("colorReset", .5f);
+            cooldown = true;
+            Invoke("colorReset", .2f);
         }
     }
 
     private void colorReset()
     {
+        cooldown = false;
         objectMesh.material.SetColor("_EmissionColor", new Color(1f, 1f, 1.0f, 1.0f));
     }
 }

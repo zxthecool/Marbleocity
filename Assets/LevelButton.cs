@@ -27,6 +27,10 @@ public class LevelButton : MonoBehaviour
 
     void goToLevel()
     {
+        if (SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            transform.parent.parent.GetChild(6).gameObject.GetComponent<AudioSource>().Play();
+        }
         SceneManager.LoadScene(gameObject.name);
     }
 }
