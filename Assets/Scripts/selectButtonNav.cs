@@ -13,6 +13,7 @@ public class selectButtonNav : MonoBehaviour
     void Start()
     {
         thisButton = GetComponent<Button>();
+        thisButton.Select();
     }
 
     // Update is called once per frame

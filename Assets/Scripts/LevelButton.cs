@@ -41,6 +41,7 @@ public class LevelButton : MonoBehaviour
         {
             transform.parent.parent.GetChild(6).gameObject.GetComponent<AudioSource>().Play();
         }
+        Time.timeScale = 1;
         SceneManager.LoadScene(gameObject.name);
     }
 }
