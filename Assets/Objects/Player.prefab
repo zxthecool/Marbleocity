@@ -6162,11 +6162,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 10
   rotationSpeed: 12
-  jumpSpeed: 15
+  jumpSpeed: 24
   isGrounded: 0
   doubleJump: 0
   moonJump: 0
-  extraGravity: 6
+  extraGravity: 1650
   playerScore: 0
   startPos: {x: 0, y: 0, z: 0}
   cameraMain: {fileID: 0}

@@ -9,6 +9,7 @@ public class LevelButton : MonoBehaviour
 {
     private Button levelButton;
     public int levelNum;
+    public bool locked;
 
     // Start is called before the first frame update
     void Start()
@@ -23,11 +24,20 @@ public class LevelButton : MonoBehaviour
         {
             levelButton.interactable = false;
         }
+
+        if(locked && currentLevel >= levelNum)
+        {
+            gameObject.SetActive(true);
+        }
+        else if (locked)
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     void goToLevel()
     {
-        if (SceneManager.GetActiveScene().name == "MainMenu")
+        if (SceneManager.GetActiveScene().name == "MainMenu" && gameObject.name != "Credits")
         {
             transform.parent.parent.GetChild(6).gameObject.GetComponent<AudioSource>().Play();
         }

@@ -40,10 +40,10 @@ public class soundButton : MonoBehaviour
 
     private void levelTextUpdate()
     {
-        if (!(SceneManager.GetActiveScene().name == "MainMenu")) { 
+        if (!(SceneManager.GetActiveScene().name == "MainMenu") && !(SceneManager.GetActiveScene().name == "Credits")) { 
             levelText = transform.GetChild(3).gameObject;
             currentLevel = Int32.Parse(SceneManager.GetActiveScene().name.Substring(5));
-            Debug.Log(currentLevel);
+            //Debug.Log(currentLevel);
             levelText.GetComponent<TextMeshProUGUI>().text = currentLevel.ToString();
         }
     }

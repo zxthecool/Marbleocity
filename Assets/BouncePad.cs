@@ -31,9 +31,14 @@ public class BouncePad : MonoBehaviour
             playerRB = player.GetComponent<Rigidbody>();
             sound.Play();
 
+
+            //Vector3 bounceVector = transform.TransformDirection(-transform.right) * bounceForce;
+            //Debug.Log(bounceVector);
             float velocX = playerRB.velocity.x;
+            float velocY = playerRB.velocity.y;
             float velocZ = playerRB.velocity.z;
-            playerRB.velocity = (new Vector3(velocX, bounceForce, velocZ));
+            //playerRB.velocity = new Vector3(velocX, velocY, velocZ) + bounceVector;
+            playerRB.velocity = new Vector3(velocX, bounceForce, velocZ);
             //playerRB.AddForce(new Vector3(0,bounceForce,0));
             //rotator.speed = 200;
             //objectMesh.material.SetColor("_Color", new Color(0f, 1f, 0.3193738f, 1.0f));

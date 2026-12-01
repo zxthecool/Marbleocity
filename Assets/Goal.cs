@@ -59,6 +59,10 @@ public class Goal : MonoBehaviour
             {
                 SceneManager.LoadScene("Level" + (levelNum + 1).ToString());
             }
+            else if(levelNum == 15)
+        {
+            SceneManager.LoadScene("Credits");
+        }
             else
             {
                 SceneManager.LoadScene("MainMenu");

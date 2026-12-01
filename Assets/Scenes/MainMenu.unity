@@ -591,6 +591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 7
+  locked: 0
 --- !u!114 &50571327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3069,6 +3070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 8
+  locked: 0
 --- !u!114 &327319106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3216,6 +3218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 12
+  locked: 0
 --- !u!114 &331866782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3455,8 +3458,9 @@ GameObject:
   - component: {fileID: 363098892}
   - component: {fileID: 363098890}
   - component: {fileID: 363098889}
+  - component: {fileID: 363098893}
   m_Layer: 0
-  m_Name: CreditsButton
+  m_Name: Credits
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3695,18 +3699,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1787512152}
-        m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
-        m_MethodName: Select
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 32823718}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
@@ -3779,6 +3771,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &363098893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363098888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d11e0634412fe4e9f325390090f883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelNum: 0
+  locked: 0
 --- !u!1 &365039140
 GameObject:
   m_ObjectHideFlags: 0
@@ -3937,6 +3943,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 3
+  locked: 0
 --- !u!114 &392893341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4770,6 +4777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 10
+  locked: 0
 --- !u!114 &535395411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10636,6 +10644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 6
+  locked: 0
 --- !u!114 &680386390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10783,6 +10792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 5
+  locked: 0
 --- !u!114 &699068025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13781,6 +13791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 9
+  locked: 0
 --- !u!114 &1079023741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14835,6 +14846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 4
+  locked: 0
 --- !u!114 &1142544529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16939,7 +16951,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427146976}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1427146979
 Camera:
   m_ObjectHideFlags: 0
@@ -16947,7 +16959,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427146976}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
@@ -23488,6 +23500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 14
+  locked: 0
 --- !u!114 &1593748384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29934,6 +29947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 13
+  locked: 0
 --- !u!114 &1823593101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30548,6 +30562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 15
+  locked: 0
 --- !u!114 &1875821353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31038,6 +31053,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 2
+  locked: 0
 --- !u!114 &1978735465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31580,6 +31596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelNum: 11
+  locked: 0
 --- !u!114 &2075268304
 MonoBehaviour:
   m_ObjectHideFlags: 0

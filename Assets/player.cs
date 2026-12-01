@@ -93,7 +93,7 @@ public class player : MonoBehaviour
 
             float velocX = conn.velocity.x;
             float velocZ = conn.velocity.z;
-            conn.velocity = (new Vector3(velocX, jumpSpeed, velocZ));
+            conn.velocity = new Vector3(velocX, jumpSpeed, velocZ);
             soundList[3].Play();
             //conn.AddForce(new Vector3(0,jumpSpeed,0));
         }
@@ -107,13 +107,13 @@ public class player : MonoBehaviour
         else if(conn.velocity.y > 1 && !colliding || conn.velocity.y < -1 && !colliding)
         {
             isGrounded = false;
-            conn.AddForce(new Vector3(0,-extraGravity,0));
+            conn.AddForce(new Vector3(0,-extraGravity * Time.deltaTime,0));
         }
         //adds force to ramp descent to gain extra velocity
         else if (conn.velocity.y < -1 && colliding)
         {
             //isGrounded = false;
-            conn.AddForce(new Vector3(0,-1,0));
+            conn.AddForce(new Vector3(0,-extraGravity/2 * Time.deltaTime,0));
         }
 
         if (!GetComponent<MeshRenderer>().enabled) {
@@ -185,10 +185,11 @@ public class player : MonoBehaviour
 
         //Vector3 currentPos = conn.position;
 
-        yspeed += Physics.gravity.y * Time.deltaTime;
 
-        Vector3 vel = moveDirection;// * magnitude;
-        vel.y = yspeed;
+        //yspeed += Physics.gravity.y * Time.deltaTime;
+
+        //Vector3 vel = moveDirection;// * magnitude;
+        //vel.y = yspeed;
 
         moveInput.y=0;
 
@@ -199,13 +200,13 @@ public class player : MonoBehaviour
         else
         {
             //important
-            conn.AddForce(moveInput * speed);// * (Time.deltaTime *60));
+            conn.AddForce(moveInput * speed * Time.deltaTime *50);
         }
     }
 
     void OnTriggerEnter(Collider other)
         {
-            if(other.tag == "deathPlane")
+            if(other.tag == "deathPlane" && !goalReached)
             {
                 death();
             }
